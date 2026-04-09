@@ -33,10 +33,12 @@ const registerUser = async (payload) => {
   }
 
   const hashedPassword = await bcrypt.hash(payload.password, Number(process.env.BCRYPT_SALT_ROUNDS));
+  const usersCount = await User.countDocuments();
   const user = await User.create({
     name: payload.name,
     email: payload.email,
     password: hashedPassword,
+    role: usersCount === 0 ? 'admin' : 'customer',
     address: payload.address || {}
   });
 
